@@ -1,0 +1,46 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Vulcan Light",
+  "version": "0.1.0",
+  "identifier": "local.vulcanlight.app",
+  "build": {
+    "frontendDist": "../ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "Vulcan Light",
+        "width": 1060,
+        "height": 600,
+        "minWidth": 960,
+        "minHeight": 540,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "backgroundColor": "#0b0c0f",
+        "center": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.png"
+    ],
+    "category": "public.app-category.utilities",
+    "shortDescription": "ROCCAT Vulcan lighting",
+    "macOS": {
+      "minimumSystemVersion": "11.0"
+    }
+  }
+}

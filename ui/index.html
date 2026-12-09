@@ -33,8 +33,7 @@
     height: 52px; flex: none; display: flex; align-items: center; justify-content: center;
     position: relative;
   }
-  .titlebar .name { font-weight: 600; letter-spacing: .2px; color: var(--muted); pointer-events: none; }
-  .titlebar .name b { color: var(--text); font-weight: 600; }
+  .titlebar .name { font-weight: 600; letter-spacing: .2px; color: var(--text); pointer-events: none; }
   .titlebar .right { position: absolute; right: 16px; display: flex; gap: 8px; align-items: center; }
   .pill {
     display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 11px;
@@ -179,7 +178,7 @@
 <body>
 
 <div class="titlebar" data-tauri-drag-region>
-  <div class="name" data-tauri-drag-region><b>Rok</b>kit</div>
+  <div class="name" data-tauri-drag-region>Rokkit</div>
   <div class="right">
     <select class="pill" id="layout" title="Key layout">
       <option value="auto">Auto</option>

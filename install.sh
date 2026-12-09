@@ -11,9 +11,8 @@ codesign --force --deep --sign - \
   -r='designated => identifier "local.rokkit.app"' \
   "$APP"
 osascript -e 'quit app "Rokkit"' 2>/dev/null || true
-osascript -e 'quit app "Vulcan Light"' 2>/dev/null || true
 sleep 1
-rm -rf "/Applications/Rokkit.app" "/Applications/Vulcan Light.app"
+rm -rf "/Applications/Rokkit.app"
 ditto "$APP" "/Applications/Rokkit.app"
 open "/Applications/Rokkit.app"
 echo "Rokkit installed in /Applications"

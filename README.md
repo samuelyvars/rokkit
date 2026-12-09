@@ -8,8 +8,8 @@
 
 [![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6)](https://github.com/samuelyvars/rokkit/releases)
 [![macOS](https://img.shields.io/badge/macOS-11%2B-000000?logo=apple&logoColor=white)](#requirements)
-[![Rust](https://img.shields.io/badge/Rust-stable-dea584?logo=rust&logoColor=white)](https://rustup.rs)
-[![Tauri](https://img.shields.io/badge/Tauri-2-24c8db?logo=tauri&logoColor=white)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-1.90%2B-dea584?logo=rust&logoColor=white)](https://rustup.rs)
+[![Tauri](https://img.shields.io/badge/Tauri-2.12-24c8db?logo=tauri&logoColor=white)](https://tauri.app)
 
 </div>
 
@@ -34,11 +34,16 @@
 
 ## Requirements
 
-| Component  | Version |
-| ---------- | ------- |
-| macOS      | 11 Big Sur or later |
-| Rust       | stable, via [rustup](https://rustup.rs) |
-| Tauri CLI  | 2.x — `cargo install tauri-cli --version "^2"` |
+| Component  | Minimum version | Notes |
+| ---------- | --------------- | ----- |
+| macOS      | **11** Big Sur | |
+| Rust       | **1.90** | install via [rustup](https://rustup.rs), check with `rustc --version` |
+| Tauri      | **2.12** | the app is built on Tauri 2.12 (pinned in `Cargo.lock`) |
+| Tauri CLI  | **2.12** | `cargo install tauri-cli --version "^2.12"` |
+
+> [!IMPORTANT]
+> Rokkit needs **Rust 1.90 or newer**. Older toolchains are rejected by Cargo
+> (`rust-version` is set in `Cargo.toml`). Run `rustup update` if needed.
 
 ## Install
 

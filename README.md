@@ -1,4 +1,4 @@
-# vulcan-light
+# Rokkit
 
 A small macOS app (Rust + Tauri) to control the lighting of a **ROCCAT Vulcan TKL**
 keyboard (also Vulcan 100 / 120 AIMO), without the Swarm software.
@@ -15,7 +15,7 @@ Requirements: [Rust](https://rustup.rs) and `cargo install tauri-cli --version "
 ./install.sh
 ```
 
-The app is installed in `/Applications`. On first launch, allow **Vulcan Light** in
+The app is installed in `/Applications`. On first launch, allow **Rokkit** in
 System Settings → Privacy & Security → Input Monitoring, then relaunch the app.
 
 USB protocol based on the work of the [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) project.

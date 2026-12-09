@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Vulcan Light</title>
+<title>Rokkit</title>
 <style>
   :root {
     --bg: #0b0c0f;
@@ -199,7 +199,7 @@
   <div class="perm" id="perm" hidden>
     <div class="card">
       <h2>Keyboard access required</h2>
-      <p>Enable Vulcan Light in Input Monitoring, then relaunch the app.</p>
+      <p>Enable Rokkit in Input Monitoring, then relaunch the app.</p>
       <div class="row">
         <button class="btn primary" id="perm-open">Open Settings</button>
         <button class="btn" id="perm-retry">Retry</button>
@@ -304,9 +304,9 @@ const SWATCHES = ["#ffffff","#ff3b30","#ff6a2b","#ffcc00","#34d17a","#00d2ff","#
 /* ---------- Persisted state ---------- */
 const state = Object.assign({
   mode: "static", brightness: 100, speed: 6, color: "#ff6a2b", colors: {}, layout: "auto",
-}, JSON.parse(localStorage.getItem("vulcan-light") || "{}"));
+}, JSON.parse(localStorage.getItem("rokkit") || "{}"));
 delete state.live;
-const save = () => localStorage.setItem("vulcan-light", JSON.stringify(state));
+const save = () => localStorage.setItem("rokkit", JSON.stringify(state));
 let info = null, keys = [];
 
 const effLayout = () => state.layout === "auto" ? (info ? info.layout : 3) : +state.layout;

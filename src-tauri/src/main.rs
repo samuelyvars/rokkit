@@ -8,11 +8,11 @@ use std::sync::Mutex;
 use tauri::State;
 use vulcan::{DeviceInfo, Vulcan};
 
-/// Appends a line to ~/Library/Logs/Vulcan Light.log (diagnostics).
+/// Appends a line to ~/Library/Logs/Rokkit.log (diagnostics).
 fn log(msg: &str) {
     use std::io::Write;
     if let Some(home) = std::env::var_os("HOME") {
-        let path = std::path::Path::new(&home).join("Library/Logs/Vulcan Light.log");
+        let path = std::path::Path::new(&home).join("Library/Logs/Rokkit.log");
         if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
             let t = std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

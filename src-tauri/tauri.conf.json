@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Vulcan Light",
+  "productName": "Rokkit",
   "version": "0.1.0",
-  "identifier": "local.vulcanlight.app",
+  "identifier": "local.rokkit.app",
   "build": {
     "frontendDist": "../ui"
   },
@@ -10,7 +10,7 @@
     "withGlobalTauri": true,
     "windows": [
       {
-        "title": "Vulcan Light",
+        "title": "Rokkit",
         "width": 1060,
         "height": 600,
         "minWidth": 960,

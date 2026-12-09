@@ -1,5 +1,5 @@
 [package]
-name = "vulcan-light"
+name = "rokkit"
 version = "0.1.0"
 description = "ROCCAT Vulcan keyboard lighting control for macOS"
 edition = "2021"

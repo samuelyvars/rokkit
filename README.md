@@ -4,7 +4,7 @@
 
 # Rokkit
 
-**Control the lighting of your ROCCAT Vulcan keyboard on macOS — no Swarm needed.**
+**Control the lighting of your ROCCAT Vulcan keyboard on macOS, no Swarm needed.**
 
 [![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6)](https://github.com/samuelyvars/rokkit/releases)
 [![macOS](https://img.shields.io/badge/macOS-11%2B-000000?logo=apple&logoColor=white)](#requirements)

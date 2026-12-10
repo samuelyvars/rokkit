@@ -7,6 +7,7 @@
 **Control the lighting of your ROCCAT Vulcan keyboard on macOS, no Swarm needed.**
 
 [![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6)](https://github.com/samuelyvars/rokkit/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-11%2B-000000?logo=apple&logoColor=white)](#requirements)
 [![Rust](https://img.shields.io/badge/Rust-1.92%2B-dea584?logo=rust&logoColor=white)](https://rustup.rs)
 [![Tauri](https://img.shields.io/badge/Tauri-2.13-24c8db?logo=tauri&logoColor=white)](https://tauri.app)
@@ -116,3 +117,7 @@ rokkit/
 USB protocol based on the work of the [OpenRGB](https://gitlab.com/CalcProgrammer1/OpenRGB) project.
 
 Rokkit is an independent project, not affiliated with ROCCAT or Turtle Beach.
+
+## License
+
+Released under the [MIT License](LICENSE).

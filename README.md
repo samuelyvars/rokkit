@@ -13,6 +13,11 @@
 
 </div>
 
+<p align="center">
+  <img src="docs/screenshots/static.png" alt="Rokkit in Static mode, with per-key colors" width="49%" />
+  <img src="docs/screenshots/wave.png" alt="Rokkit in Rainbow wave mode" width="49%" />
+</p>
+
 ---
 
 ## Features

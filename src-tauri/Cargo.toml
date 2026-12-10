@@ -2,17 +2,23 @@
 name = "rokkit"
 version = "0.1.0"
 description = "ROCCAT Vulcan keyboard lighting control for macOS"
+repository = "https://github.com/samuelyvars/rokkit"
 edition = "2021"
-rust-version = "1.90"
+rust-version = "1.92"
+
+[lib]
+name = "rokkit_lib"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
-tauri = { version = "2", features = [] }
+tauri = { version = "2.13", features = [] }
+tauri-plugin-log = "2"
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
 hidapi = "2"
+log = "0.4"
+thiserror = "2"
 
 [profile.release]
 strip = true

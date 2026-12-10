@@ -8,8 +8,9 @@
 
 [![Version](https://img.shields.io/badge/version-0.1.0-8b5cf6)](https://github.com/samuelyvars/rokkit/releases)
 [![macOS](https://img.shields.io/badge/macOS-11%2B-000000?logo=apple&logoColor=white)](#requirements)
-[![Rust](https://img.shields.io/badge/Rust-1.90%2B-dea584?logo=rust&logoColor=white)](https://rustup.rs)
-[![Tauri](https://img.shields.io/badge/Tauri-2.12-24c8db?logo=tauri&logoColor=white)](https://tauri.app)
+[![Rust](https://img.shields.io/badge/Rust-1.92%2B-dea584?logo=rust&logoColor=white)](https://rustup.rs)
+[![Tauri](https://img.shields.io/badge/Tauri-2.13-24c8db?logo=tauri&logoColor=white)](https://tauri.app)
+[![Svelte](https://img.shields.io/badge/Svelte-5-ff3e00?logo=svelte&logoColor=white)](https://svelte.dev)
 
 </div>
 
@@ -39,15 +40,16 @@
 
 ## Requirements
 
-| Component  | Minimum version | Notes |
-| ---------- | --------------- | ----- |
-| macOS      | **11** Big Sur | |
-| Rust       | **1.90** | install via [rustup](https://rustup.rs), check with `rustc --version` |
-| Tauri      | **2.12** | the app is built on Tauri 2.12 (pinned in `Cargo.lock`) |
-| Tauri CLI  | **2.12** | `cargo install tauri-cli --version "^2.12"` |
+| Component | Minimum version | Notes |
+| --------- | --------------- | ----- |
+| macOS     | **11** Big Sur  | |
+| Rust      | **1.92**        | install via [rustup](https://rustup.rs), check with `rustc --version` |
+| Node.js   | **22**          | builds the interface, check with `node --version` |
+
+Tauri 2.13 and its CLI are installed by Cargo and npm, nothing else to set up.
 
 > [!IMPORTANT]
-> Rokkit needs **Rust 1.90 or newer**. Older toolchains are rejected by Cargo
+> Rokkit needs **Rust 1.92 or newer**. Older toolchains are rejected by Cargo
 > (`rust-version` is set in `Cargo.toml`). Run `rustup update` if needed.
 
 ## Install
@@ -75,17 +77,38 @@ The stable signature keeps this permission across rebuilds.
 
 - **The keyboard does not react:** check the Input Monitoring permission above, then unplug
   and replug the keyboard.
-- **Logs:** diagnostics are written to `~/Library/Logs/Rokkit.log`.
+- **Logs:** diagnostics are written to `~/Library/Logs/local.rokkit.app/Rokkit.log`.
+- **Hardware check:** `cargo run --example probe` (in `src-tauri/`) lists the keyboard's HID
+  interfaces; add `-- --paint` to turn every key cyan.
+
+## Development
+
+```bash
+npm install
+npm run tauri dev     # run the app with hot reload
+npm run check         # type-check the interface
+cargo test --manifest-path src-tauri/Cargo.toml
+```
 
 ## Project structure
 
 ```
 rokkit/
-├── install.sh          # build, sign and install
-├── ui/index.html       # interface
-└── src-tauri/
-    ├── src/main.rs     # Tauri app and commands
-    └── src/vulcan.rs   # USB HID protocol for the Vulcan keyboards
+├── install.sh                 # build, sign and install
+├── src/                       # interface (Svelte 5 + TypeScript)
+│   ├── App.svelte             # wires settings, preview and keyboard sync
+│   ├── components/            # title bar, keyboard preview, control dock…
+│   └── lib/
+│       ├── layout.ts          # key positions, labels and zones
+│       ├── settings.svelte.ts # persisted user settings
+│       ├── connection.svelte.ts # connection status and writes to the keyboard
+│       └── device.ts          # typed Tauri commands
+└── src-tauri/                 # native app (Rust + Tauri)
+    ├── src/commands.rs        # commands called by the interface
+    ├── src/permission.rs      # macOS Input Monitoring permission
+    ├── src/vulcan/mod.rs      # HID driver for the Vulcan keyboards
+    ├── src/vulcan/protocol.rs # packet format, with unit tests
+    └── examples/probe.rs      # hardware check
 ```
 
 ## Credits
